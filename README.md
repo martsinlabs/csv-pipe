@@ -41,6 +41,8 @@ parse<User>('name,email,age\nAlex Johnson,alex@example.com,29');
 
 The header comes from the record keys, quoting and escaping are correct out of the box, and both directions stream and run in every runtime.
 
+With `quoting: 'non-numeric'`, numbers stay unquoted unless their text needs escaping. For example, `nanText: 'missing,unknown'` produces a single field, `"missing,unknown"`.
+
 Column names are checked against your data, so a typo cannot reach production:
 
 ```ts

@@ -54,8 +54,11 @@ function mustQuote(
 ): boolean {
   if (options.quoting === 'minimal') return options.quoteTest.test(text);
   if (options.quoting === 'all') return true;
-  // non-numeric: quote everything except numbers and bigints.
-  return typeof value !== 'number' && typeof value !== 'bigint';
+  // Even a number can contain the separator after rendering (e.g. nanText).
+  return (
+    (typeof value !== 'number' && typeof value !== 'bigint') ||
+    options.quoteTest.test(text)
+  );
 }
 
 /**

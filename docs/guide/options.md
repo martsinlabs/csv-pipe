@@ -14,7 +14,7 @@ Every option is optional.
 | `quote`            | `string`                                   | `"`                                | Quote character used when a field must be quoted. One character.                                     |
 | `newline`          | `string`                                   | `\r\n`                             | Line terminator between records.                                                                     |
 | `finalNewline`     | `boolean`                                  | `false`                            | Append a trailing newline after the last record.                                                     |
-| `quoting`          | `'minimal' \| 'all' \| 'non-numeric'`      | `minimal`                          | `minimal` quotes only when required; `all` quotes every field; `non-numeric` quotes all but numbers. |
+| `quoting`          | `'minimal' \| 'all' \| 'non-numeric'`      | `minimal`                          | `minimal` quotes as needed. `all` quotes every field. `non-numeric` quotes numbers only when needed. |
 | `format`           | `(value, context) => unknown`              | none                               | Transform each value before it is encoded.                                                           |
 | `nullText`         | `string`                                   | `""`                               | Text for `null`.                                                                                     |
 | `undefinedText`    | `string`                                   | `""`                               | Text for `undefined`.                                                                                |
@@ -57,8 +57,8 @@ stringify([{ a: 1, b: 'x' }], { separator: '\t' });
 ### Quoting strategy
 
 `minimal` (the default) quotes only when a field contains the separator, a
-quote, or a line break. `all` quotes every field; `non-numeric` quotes
-everything except numbers and bigints.
+quote, or a line break. `all` quotes every field. `non-numeric` applies
+minimal quoting to numbers and bigints and quotes everything else.
 
 ```ts
 stringify([{ a: 1, b: 'x' }], { quoting: 'all' });
