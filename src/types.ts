@@ -20,7 +20,7 @@ export type CsvInput = readonly CsvRecord[];
  * When to wrap a field in quotes.
  * - `minimal`: only when the value contains the separator, a quote, CR or LF (RFC 4180).
  * - `all`: always quote every field.
- * - `non-numeric`: quote every field except numbers and bigints.
+ * - `non-numeric`: quote numbers and bigints only when required, and all other fields.
  */
 export type QuotingMode = 'minimal' | 'all' | 'non-numeric';
 

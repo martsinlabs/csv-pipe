@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- `quoting: 'non-numeric'` now quotes numeric fields when their rendered text
+  contains the separator, a quote, or a line break. Custom `nanText` and
+  `infinityText` values no longer split a record into extra columns or rows.
+
 ## 2.1.0 - 2026-06-17
 
 A complete rewrite into a fast, deterministic, RFC 4180-compliant CSV encoder and parser.

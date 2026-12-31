@@ -145,4 +145,23 @@ describe('stringify formatting options', () => {
     });
     expect(csv).toBe('"Alex",29');
   });
+
+  it('keeps numeric replacements in one field with non-numeric quoting', () => {
+    const csv = stringify([{ id: 1, low: NaN, high: -Infinity, unit: 'cm' }], {
+      quoting: 'non-numeric',
+      nanText: 'missing,unknown',
+      infinityText: 'out\nof "range"',
+      showHeaders: false
+    });
+    expect(csv).toBe('1,"missing,unknown","-out\nof ""range""","cm"');
+  });
+
+  it('quotes a number containing the configured separator', () => {
+    const csv = stringify([{ value: 1.5, count: 2n }], {
+      quoting: 'non-numeric',
+      separator: '.',
+      showHeaders: false
+    });
+    expect(csv).toBe('"1.5".2');
+  });
 });
